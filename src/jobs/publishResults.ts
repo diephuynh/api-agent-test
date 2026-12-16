@@ -1,3 +1,4 @@
+import { withTimeoutRetry } from "../clients/http";
 import { maskText } from "../core/mask";
 import { runSummaryMessage } from "../core/slackMessages";
 import type { AgentResultFields, ExecutionRecord, SheetStore, SlackClient } from "../types";
@@ -22,7 +23,7 @@ export async function publishResults(input: {
   slack: SlackClient;
 }): Promise<void> {
   const rows = input.executions.map(toAgentFields);
-  if (rows.length > 0) await input.sheets.upsertResults(rows);
+  if (rows.length > 0) await withTimeoutRetry("Sheets upsert", () => input.sheets.upsertResults(rows));
   if (input.executions.length > 0) {
     await input.slack.send(runSummaryMessage(input.executions, input.sheetId));
   }

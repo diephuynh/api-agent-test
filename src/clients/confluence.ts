@@ -1,7 +1,7 @@
 import type { PagePublisher } from "../types";
 import { isRecord } from "../core/guards";
 import { logDryRun } from "../core/log";
-import { atlassianOrigin, basicAuth } from "./http";
+import { atlassianOrigin, basicAuth, isTimeoutError, withTimeoutRetry } from "./http";
 
 interface PageHit {
   id: string;
@@ -35,30 +35,38 @@ export function createConfluenceClient(options: {
   const auth = configured ? basicAuth(options.email, options.apiToken) : "";
 
   async function call(path: string, init: RequestInit, label: string): Promise<unknown> {
-    const response = await fetchImpl(`${origin}${path}`, {
-      ...init,
-      headers: {
-        authorization: auth,
-        accept: "application/json",
-        "content-type": "application/json",
-      },
-      signal: init.signal ?? AbortSignal.timeout(30_000),
-    });
-    const text = await response.text();
-    if (!response.ok) {
-      if (text.includes("Go to Jira home")) {
-        throw new Error(
-          "Confluence is not installed on this Atlassian site. Add the Confluence app to the existing site, then set CONFLUENCE_SPACE_ID and CONFLUENCE_PARENT_ID from that space.",
-        );
+    return withTimeoutRetry(label, async () => {
+      let response: Response;
+      try {
+        response = await fetchImpl(`${origin}${path}`, {
+          ...init,
+          headers: {
+            authorization: auth,
+            accept: "application/json",
+            "content-type": "application/json",
+          },
+          signal: init.signal ?? AbortSignal.timeout(30_000),
+        });
+      } catch (error) {
+        if (isTimeoutError(error)) throw new Error(`${label} timed out`);
+        throw error;
       }
-      throw new Error(`${label} failed with status ${response.status}`);
-    }
-    if (!text.trim()) return {};
-    try {
-      return JSON.parse(text) as unknown;
-    } catch {
-      throw new Error(`${label} returned invalid JSON`);
-    }
+      const text = await response.text();
+      if (!response.ok) {
+        if (text.includes("Go to Jira home")) {
+          throw new Error(
+            "Confluence is not installed on this Atlassian site. Add the Confluence app to the existing site, then set CONFLUENCE_SPACE_ID and CONFLUENCE_PARENT_ID from that space.",
+          );
+        }
+        throw new Error(`${label} failed with status ${response.status}`);
+      }
+      if (!text.trim()) return {};
+      try {
+        return JSON.parse(text) as unknown;
+      } catch {
+        throw new Error(`${label} returned invalid JSON`);
+      }
+    });
   }
 
   async function findByTitle(title: string): Promise<PageHit | null> {

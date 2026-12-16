@@ -139,6 +139,25 @@ describe("slack client", () => {
     await expect(client.send("hello")).rejects.toThrow(/status 500/);
     expect(urls).toHaveLength(1);
   });
+
+  it("retries one Slack timeout and then posts", async () => {
+    let calls = 0;
+    const client = createSlackClient({
+      webhookUrl: "https://hooks.slack.com/services/T00/B00/super-secret-hook",
+      dryRun: false,
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls === 1) {
+          const error = new Error("The operation was aborted due to timeout");
+          error.name = "TimeoutError";
+          throw error;
+        }
+        return new Response("ok", { status: 200 });
+      },
+    });
+    await client.send("hello");
+    expect(calls).toBe(2);
+  });
 });
 
 describe("confluence client", () => {

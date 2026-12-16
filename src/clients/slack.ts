@@ -1,6 +1,7 @@
 import type { SlackClient } from "../types";
 import { logDryRun } from "../core/log";
 import { maskText } from "../core/mask";
+import { isTimeoutError, withTimeoutRetry } from "./http";
 
 export function createSlackClient(options: {
   webhookUrl: string;
@@ -23,13 +24,21 @@ export function createSlackClient(options: {
         throw new Error("SLACK_WEBHOOK_URL is not a valid URL");
       }
       if (url.protocol !== "https:") throw new Error("SLACK_WEBHOOK_URL must use https");
-      const response = await fetchImpl(options.webhookUrl, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: safe }),
-        signal: AbortSignal.timeout(30_000),
+      await withTimeoutRetry("Slack request", async () => {
+        let response: Response;
+        try {
+          response = await fetchImpl(options.webhookUrl, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ text: safe }),
+            signal: AbortSignal.timeout(30_000),
+          });
+        } catch (error) {
+          if (isTimeoutError(error)) throw new Error("Slack request timed out");
+          throw error;
+        }
+        if (!response.ok) throw new Error(`Slack request failed with status ${response.status}`);
       });
-      if (!response.ok) throw new Error(`Slack request failed with status ${response.status}`);
     },
   };
 }
