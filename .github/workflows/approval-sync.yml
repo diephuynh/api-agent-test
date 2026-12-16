@@ -43,4 +43,4 @@ jobs:
           CONFLUENCE_SPACE_ID: ${{ secrets.CONFLUENCE_SPACE_ID }}
           CONFLUENCE_PARENT_ID: ${{ secrets.CONFLUENCE_PARENT_ID }}
           DRY_RUN: ${{ secrets.DRY_RUN }}
-          CASES_FILE: ${{ vars.CASES_FILE != '' && vars.CASES_FILE || 'sample/failed-cases.json' }}
+          CASES_FILE: ${{ vars.CASES_FILE != '' && vars.CASES_FILE || 'sample/cases.json' }}
