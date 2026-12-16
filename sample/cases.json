@@ -63,5 +63,18 @@
     "expected_value": "not found",
     "priority": "Medium",
     "enabled": true
+  },
+  {
+    "test_id": "TC006",
+    "name": "List users returns the second user",
+    "method": "GET",
+    "url_path": "/users",
+    "headers_json": "{\"Accept\":\"application/json\"}",
+    "body_json": "",
+    "expected_status": 200,
+    "expected_field": "data.1.id",
+    "expected_value": "2",
+    "priority": "Medium",
+    "enabled": true
   }
 ]

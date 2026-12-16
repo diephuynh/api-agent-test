@@ -41,10 +41,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run test:api
+      - name: Run API tests against the sample API
+        run: |
+          npm run sample:server > "$RUNNER_TEMP/sample-server.log" 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:4010/health && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:4010/health
+          npm run test:api
         env:
-          BASE_URL: ${{ secrets.BASE_URL }}
-          ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
+          BASE_URL: ${{ secrets.BASE_URL != '' && secrets.BASE_URL || 'http://127.0.0.1:4010' }}
+          ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS != '' && secrets.ALLOWED_HOSTS || '127.0.0.1,localhost' }}
           API_TOKEN: ${{ secrets.API_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
@@ -56,7 +64,7 @@ jobs:
           CONFLUENCE_SPACE_ID: ${{ secrets.CONFLUENCE_SPACE_ID }}
           CONFLUENCE_PARENT_ID: ${{ secrets.CONFLUENCE_PARENT_ID }}
           DRY_RUN: ${{ secrets.DRY_RUN }}
-          CASES_FILE: ${{ vars.CASES_FILE }}
+          CASES_FILE: ${{ vars.CASES_FILE != '' && vars.CASES_FILE || 'sample/cases.json' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

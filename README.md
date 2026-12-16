@@ -170,7 +170,7 @@ Copy `.env.example` to `.env`. Do not commit `.env`.
 
 Two workflows live in `.github/workflows`.
 
-**API tests** runs `npm run test:api` when a merge to `main` or `master` changes `sample/`, `src/`, `tests/`, the package files, or the workflow itself. It also runs on demand, every day at 06:00 UTC, and when another repository sends a `repository_dispatch` event named `api-change`. The Playwright HTML report is uploaded even when cases fail. The GitHub job is red when Playwright exits non-zero, after the sheet, Slack, and Confluence publish steps have run.
+**API tests** starts the sample API, then runs `npm run test:api`, when a merge to `main` or `master` changes `sample/`, `src/`, `tests/`, the package files, or the workflow itself. It also runs on demand, every day at 06:00 UTC, and when another repository sends a `repository_dispatch` event named `api-change`. The Playwright HTML report is uploaded even when cases fail. The GitHub job is red when Playwright exits non-zero, after the sheet, Slack, and Confluence publish steps have run.
 
 **Approval sync** runs on demand and every 15 minutes. A concurrency group keeps a single sync active so two runs cannot create the same bug.
 

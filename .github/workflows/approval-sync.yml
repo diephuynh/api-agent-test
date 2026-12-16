@@ -27,8 +27,8 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - run: npm run sync:approvals
         env:
-          BASE_URL: ${{ secrets.BASE_URL }}
-          ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
+          BASE_URL: ${{ secrets.BASE_URL != '' && secrets.BASE_URL || 'http://127.0.0.1:4010' }}
+          ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS != '' && secrets.ALLOWED_HOSTS || '127.0.0.1,localhost' }}
           API_TOKEN: ${{ secrets.API_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
@@ -40,4 +40,4 @@ jobs:
           CONFLUENCE_SPACE_ID: ${{ secrets.CONFLUENCE_SPACE_ID }}
           CONFLUENCE_PARENT_ID: ${{ secrets.CONFLUENCE_PARENT_ID }}
           DRY_RUN: ${{ secrets.DRY_RUN }}
-          CASES_FILE: ${{ vars.CASES_FILE }}
+          CASES_FILE: ${{ vars.CASES_FILE != '' && vars.CASES_FILE || 'sample/cases.json' }}
