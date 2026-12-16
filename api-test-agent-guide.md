@@ -1,5 +1,9 @@
 # API Test Agent with Human-Approved Bugs
 
+The implemented runner is Playwright, documented in [README.md](README.md). Day-to-day QA work is in [QA.md](QA.md). This guide is the original design note.
+
+
+
 The agent does the repetitive work: run tests, record results, alert the team, log bugs and publish reports. A person makes one decision: **is this a real bug?**
 
 ## 1. The flow in eight steps
