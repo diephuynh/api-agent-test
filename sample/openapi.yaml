@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Sample Users API
+  version: 1.0.0
+  description: Local stub used until you replace this file with your own OpenAPI or Swagger document.
+servers:
+  - url: http://127.0.0.1:4010
+paths:
+  /health:
+    get:
+      operationId: healthCheck
+      summary: Health check
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              example:
+                status: ok
+  /users/1:
+    get:
+      operationId: getUser
+      summary: Get user
+      responses:
+        "200":
+          description: One user
+          content:
+            application/json:
+              example:
+                data:
+                  id: 1
+                  name: Ada Lovelace
+                  email: ada@example.com
+                  phone: "+15551234567"
+                  token: super-secret-token
+  /users:
+    get:
+      operationId: listUsers
+      summary: List users
+      responses:
+        "200":
+          description: Users
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 1
+                    name: Ada Lovelace
+                  - id: 2
+                    name: Grace Hopper
+    post:
+      operationId: createUser
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: Grace
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              example:
+                data:
+                  id: 3
+                  name: Grace
+  /users/0:
+    get:
+      operationId: missingUser
+      summary: Missing user
+      responses:
+        "404":
+          description: Not found
+          content:
+            application/json:
+              example:
+                error: not found

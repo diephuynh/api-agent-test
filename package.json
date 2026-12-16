@@ -1,0 +1,30 @@
+{
+  "name": "api-test-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Run sheet-driven API tests, alert Slack, and file Jira bugs only after human approval.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:api": "tsx src/cli.ts test:api",
+    "sync:approvals": "tsx src/cli.ts sync:approvals",
+    "test:unit": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "import:swagger": "tsx src/cli.ts import:swagger",
+    "sample:server": "tsx src/sample/server.ts"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.66.0",
+    "googleapis": "^191.0.0",
+    "tsx": "^4.23.16",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

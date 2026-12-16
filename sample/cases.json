@@ -1,0 +1,67 @@
+[
+  {
+    "test_id": "TC001",
+    "name": "Health check",
+    "method": "GET",
+    "url_path": "/health",
+    "headers_json": "{\"Accept\":\"application/json\"}",
+    "body_json": "",
+    "expected_status": 200,
+    "expected_field": "status",
+    "expected_value": "ok",
+    "priority": "High",
+    "enabled": true
+  },
+  {
+    "test_id": "TC002",
+    "name": "Get user",
+    "method": "GET",
+    "url_path": "/users/1",
+    "headers_json": "{\"Accept\":\"application/json\"}",
+    "body_json": "",
+    "expected_status": 200,
+    "expected_field": "data.id",
+    "expected_value": "1",
+    "priority": "High",
+    "enabled": true
+  },
+  {
+    "test_id": "TC003",
+    "name": "List users",
+    "method": "GET",
+    "url_path": "/users",
+    "headers_json": "{\"Accept\":\"application/json\"}",
+    "body_json": "",
+    "expected_status": 200,
+    "expected_field": "data.0.id",
+    "expected_value": "1",
+    "priority": "High",
+    "enabled": true
+  },
+  {
+    "test_id": "TC004",
+    "name": "Create user",
+    "method": "POST",
+    "url_path": "/users",
+    "headers_json": "{\"Accept\":\"application/json\"}",
+    "body_json": "{\"name\":\"Grace\"}",
+    "expected_status": 201,
+    "expected_field": "data.id",
+    "expected_value": "3",
+    "priority": "Medium",
+    "enabled": true
+  },
+  {
+    "test_id": "TC005",
+    "name": "Missing user",
+    "method": "GET",
+    "url_path": "/users/0",
+    "headers_json": "{\"Accept\":\"application/json\"}",
+    "body_json": "",
+    "expected_status": 404,
+    "expected_field": "error",
+    "expected_value": "not found",
+    "priority": "Medium",
+    "enabled": true
+  }
+]
