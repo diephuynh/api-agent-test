@@ -4,7 +4,7 @@ API Test Agent runs a data-driven API suite with Playwright, records every resul
 
 The runner uses the Playwright Test API request fixture. It does not launch a browser.
 
-QA maintains cases, reviews failures, and approves bugs in [QA.md](QA.md). Product behavior is in this file. `SPEC.md` is the build contract.
+A short introduction for Dev, QA, PM, Web, and Mobile is in [INTRO.md](INTRO.md). QA maintains cases, reviews failures, and approves bugs in [QA.md](QA.md). Product behavior is in this file. `SPEC.md` is the build contract.
 
 ## How a run works
 

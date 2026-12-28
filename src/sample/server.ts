@@ -33,6 +33,19 @@ export function sampleResponse(method: string, requestPath: string): ApiResponse
   }
   if (method === "POST" && requestPath === "/users") return { status: 201, body: { data: { id: 3, name: "Grace" } } };
   if (method === "GET" && requestPath === "/users/0") return { status: 404, body: { error: "not found" } };
+  if (method === "GET" && requestPath === "/orders/10") return { status: 200, body: { data: { id: 10, status: "paid" } } };
+  if (method === "GET" && requestPath === "/orders") {
+    return {
+      status: 200,
+      body: {
+        data: [
+          { id: 10, status: "paid" },
+          { id: 11, status: "open" },
+        ],
+      },
+    };
+  }
+  if (method === "POST" && requestPath === "/orders") return { status: 201, body: { data: { id: 12, status: "open" } } };
   return { status: 404, body: { error: "not found" } };
 }
 
